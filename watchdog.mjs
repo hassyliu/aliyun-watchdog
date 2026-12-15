@@ -97,9 +97,10 @@ async function listInstances(account, type, region, ids) {
 
 // ---------- 通知 ----------
 
-async function notify(text) {
+async function notify(msg) {
   const n = cfg.notify;
   if (!n?.url) return;
+  const text = `【阿里云实例守护】${msg}`; // 固定前缀，钉钉机器人可用「阿里云」作为关键词
   const body =
     n.type === 'dingtalk' || n.type === 'wecom'
       ? { msgtype: 'text', text: { content: text } }
@@ -383,7 +384,7 @@ async function handleApi(req, method, p, body) {
   }
   if (method === 'POST' && p === '/api/test-notify') {
     if (!cfg.notify.url) throw new Err(400, '请先保存通知地址');
-    await notify('阿里云实例守护：测试通知');
+    await notify('测试通知，收到说明通知配置正确');
     return { ok: true };
   }
   if (method === 'POST' && p === '/api/password') {

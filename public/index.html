@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿里云实例守护</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --accent: #ff6a00; --border: #e3e5e8; --muted: #6b7280; --ok: #16803c; --err: #c62828; --warn: #b26a00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f7; color: #1f2328; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { background: #1d2129; color: #fff; padding: 0 20px; height: 52px; display: flex; align-items: center; gap: 14px; }
+  header b { color: var(--accent); }
+  header .sp { flex: 1; }
+  header .meta { color: #c9cdd4; font-size: 13px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
+  .card h3 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+  .card h3 .sp { flex: 1; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #eef0f2; vertical-align: middle; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  tr:last-child td { border-bottom: 0; }
+  input, select, button { font: inherit; border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; background: #fff; }
+  input:focus, select:focus { outline: 2px solid #ffd2b0; border-color: var(--accent); }
+  button { cursor: pointer; }
+  button:hover { background: #fafafa; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.link { border: 0; background: none; color: #c05000; padding: 2px 4px; }
+  button.link.danger { color: var(--err); }
+  button:disabled { opacity: .5; cursor: default; }
+  header button { background: transparent; color: #c9cdd4; border-color: #3b4252; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #eef0f3; color: #4b5563; }
+  .badge.Running, .badge.ok { background: #e7f6ec; color: var(--ok); }
+  .badge.Stopped, .badge.NotFound, .badge.Error, .badge.err { background: #fdecec; color: var(--err); }
+  .badge.Starting, .badge.Stopping, .badge.Pending, .badge.warn { background: #fff4e0; color: var(--warn); }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .err-text { color: var(--err); font-size: 12px; }
+  .empty { color: var(--muted); padding: 14px 0; text-align: center; }
+  .banner { background: #fff4e0; border: 1px solid #ffd59a; color: #7a4a00; padding: 8px 12px; border-radius: 6px; margin-bottom: 14px; }
+  .events { max-height: 360px; overflow: auto; }
+  .events div { padding: 4px 0; border-bottom: 1px dashed #eef0f2; font-size: 13px; }
+  .login { max-width: 320px; margin: 16vh auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 26px; }
+  .login input, .login button { width: 100%; margin-top: 10px; padding: 8px; }
+  #toast { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+  #toast div { background: #1d2129; color: #fff; padding: 8px 14px; border-radius: 8px; max-width: 420px; }
+  #toast div.err { background: var(--err); }
+  .grid { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; align-items: center; }
+  .grid label { color: var(--muted); text-align: right; font-size: 13px; }
+  @media (max-width: 720px) { .hide-sm { display: none; } .grid { grid-template-columns: 1fr; } .grid label { text-align: left; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

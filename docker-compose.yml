@@ -1,0 +1,23 @@
+services:
+  watchdog:
+    build: .
+    image: aliyun-watchdog:latest
+    container_name: aliyun-watchdog
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      # ADMIN_PASSWORD: 自定义登录密码（不填则首次启动随机生成，见 docker logs）
+    ports:
+      # 只监听本机，通过 SSH 隧道或 HTTPS 反向代理访问
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+volumes:
+  data:
+    name: aliyun-watchdog-data
